@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courtside Liberia - Your Basketball Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #667eea 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 1.5rem 0;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .logo {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .logo-image {
+            width: 70px;
+            height: 70px;
+            border-radius: 0;
+            object-fit: cover;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: 2px solid #667eea;
+        }
+        .tagline {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: normal;
+        }
+        .main-nav {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+        }
+        .nav-btn:hover, .nav-btn.active {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+        .division-selector {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .division-tabs {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        .division-tab {
+            background: #f8f9fa;
+            color: #666;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 1rem;
+            min-width: 140px;
+        }
+        .division-tab:hover, .division-tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+        }
+        .zone-selector {
+            display: none;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .zone-selector.active {
+            display: flex;
+        }
+        .zone-btn {
+            background: #e9ecef;
+            color: #495057;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        .zone-btn:hover, .zone-btn.active {
+            background: #007bff;
+            color: white;
+            transform: translateY(-1px);
+        }
+        .content {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        .section {
+            display: none;
+        }
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        h2 {
+            color: #333;
+            font-size: 2.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .current-division {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        th, td {
+            padding: 1rem 0.7rem;
+            text-align: center;
+            border-bottom: 1px solid #f1f3f4;
+        }
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+        td:first-child, th:first-child {
+            text-align: left;
+            padding-left: 1.5rem;
+        }
+        tr:hover {
+            background: linear-gradient(90deg, #f8f9ff, #ffffff);
+        }
+        .position {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1rem;
+        }
+        .team-name {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        .win { color: #28a745; font-weight: bold; }
+        .loss { color: #dc3545; font-weight: bold; }
+        .points { color: #667eea; font-weight: bold; font-size: 1.1rem; }
+        .fixture-card, .result-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-left: 5px solid #667eea;
+        }
+        .fixture-card:hover, .result-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .division-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .match-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .teams {
+            flex: 1;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: #2c3e50;
+        }
+        .vs {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin: 0 1rem;
+        }
+        .match-details {
+            color: #666;
+            font-size: 1rem;
+            text-align: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+        .score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c3e50;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        .admin-panel {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 2rem;
+            border: 2px solid #e9ecef;
+        }
+        .admin-section {
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #dee2e6;
+        }
+        .admin-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        .admin-section h3 {
+            color: #495057;
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #495057;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        input, select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+            display: block;
+        }
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .logo {
+                font-size: 2rem;
+            }
+            .division-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            .division-tab {
+                min-width: 200px;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+            th, td {
+                padding: 0.7rem 0.3rem;
+            }
+            .match-info {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        .no-data {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="logo/courtside-logo.png.jpg" alt="Courtside Liberia Logo" class="logo-image">
+                    <div>
+                        Courtside Liberia
+                        <div class="tagline">Your Ultimate Basketball Hub</div>
+                    </div>
+                </div>
+                <nav class="main-nav">
+                    <button class="nav-btn active" onclick="showSection('standings')">Standings</button>
+                    <button class="nav-btn" onclick="showSection('fixtures')">Fixtures</button>
+                    <button class="nav-btn" onclick="showSection('results')">Results</button>
+                    <button class="nav-btn" onclick="showSection('admin')">Admin</button>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <div class="division-selector">
+            <div class="division-tabs">
+                <button class="division-tab active" onclick="selectDivision('div1')">Division 1</button>
+                <button class="division-tab" onclick="selectDivision('div2')">Division 2</button>
+                <button class="division-tab" onclick="selectDivision('div3')">Division 3</button>
+                <button class="division-tab" onclick="selectDivision('female')">Female League</button>
+            </div>
+            <div id="div3-zones" class="zone-selector">
+                <button class="zone-btn active" onclick="selectZone('zone1')">Zone 1</button>
+                <button class="zone-btn" onclick="selectZone('zone2')">Zone 2</button>
+            </div>
+        </div>
+        <div class="content">
+            <!-- Standings Section -->
+            <div id="standings" class="section active">
+                <div class="section-header">
+                    <h2>🏆 League Standings</h2>
+                    <div class="current-division" id="currentDivisionBadge">Division 1</div>
+                </div>
+                <div class="stats-grid" id="statsGrid">
+                    <!-- Stats will be populated by JavaScript -->
+                </div>
+                <table id="standingsTable">
+                    <thead>
+                        <tr>
+                            <th>Position</th>
+                            <th>Team</th>
+                            <th>GP</th>
+                            <th>W</th>
+                            <th>L</th>
+                            <th>F</th>
+                            <th>PF</th>
+                            <th>PA</th>
+                            <th>Diff</th>
+                            <th>Points</th>
+                        </tr>
+                    </thead>
+                    <tbody id="standingsBody">
+                        <!-- Standings will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            <!-- Fixtures Section -->
+            <div id="fixtures" class="section">
+                <div class="section-header">
+                    <h2>📅 Upcoming Fixtures</h2>
+                    <div class="current-division" id="currentDivisionBadgeFixtures">Division 1</div>
+                </div>
+                <div id="fixturesList">
+                    <!-- Fixtures will be populated by JavaScript -->
+                </div>
+            </div>
+            <!-- Results Section -->
+            <div id="results" class="section">
+                <div class="section-header">
+                    <h2>📊 Recent Results</h2>
+                    <div class="current-division" id="currentDivisionBadgeResults">Division 1</div>
+                </div>
+                <div id="resultsList">
+                    <!-- Results will be populated by JavaScript -->
+                </div>
+            </div>
+            <!-- Admin Section -->
+            <div id="admin" class="section">
+                <div class="section-header">
+                    <h2>⚙️ Admin Panel</h2>
+                    <div class="current-division" id="currentDivisionBadgeAdmin">Division 1</div>
+                </div>
+                <div class="admin-panel">
+                    <!-- Manage Teams Section -->
+                    <div class="admin-section">
+                        <h3>Manage Teams</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="teamDivision">Division:</label>
+                                <select id="teamDivision" required>
+                                    <option value="div1">Division 1</option>
+                                    <option value="div2">Division 2</option>
+                                    <option value="div3-zone1">Division 3 - Zone 1</option>
+                                    <option value="div3-zone2">Division 3 - Zone 2</option>
+                                    <option value="female">Female League</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="newTeamName">Team Name:</label>
+                                <input type="text" id="newTeamName" placeholder="e.g., Monrovia Heat" required>
+                            </div>
+                        </div>
+                        <button type="button" class="btn" onclick="addTeam()">Add Team</button>
+                        <div id="teamsList" style="margin-top: 2rem;">
+                            <!-- Teams will appear here -->
+                        </div>
+                    </div>
+                    <!-- Add Result Section -->
+                    <div class="admin-section">
+                        <h3>Add New Result</h3>
+                        <form id="resultForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="resultDivision">Division:</label>
+                                    <select id="resultDivision" required>
+                                        <option value="div1">Division 1</option>
+                                        <option value="div2">Division 2</option>
+                                        <option value="div3-zone1">Division 3 - Zone 1</option>
+                                        <option value="div3-zone2">Division 3 - Zone 2</option>
+                                        <option value="female">Female League</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="gameType">Game Type:</label>
+                                    <select id="gameType" required>
+                                        <option value="normal">Normal Game</option>
+                                        <option value="forfeit">Forfeit</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="homeTeam">Home Team:</label>
+                                    <select id="homeTeam" required>
+                                        <option value="">Select Team</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="awayTeam">Away Team:</label>
+                                    <select id="awayTeam" required>
+                                        <option value="">Select Team</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="scoreInputs">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="homeScore">Home Score:</label>
+                                        <input type="number" id="homeScore" required min="0">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="awayScore">Away Score:</label>
+                                        <input type="number" id="awayScore" required min="0">
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="forfeitInputs" style="display: none;">
+                                <div class="form-group">
+                                    <label for="forfeitingTeam">Forfeiting Team:</label>
+                                    <select id="forfeitingTeam">
+                                        <option value="">Select Team</option>
+                                        <option value="home">Home Team</option>
+                                        <option value="away">Away Team</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="gameDate">Game Date:</label>
+                                <input type="date" id="gameDate" required>
+                            </div>
+                            <button type="submit" class="btn">Add Result</button>
+                        </form>
+                    </div>
+                    <!-- Add Fixture Section -->
+                    <div class="admin-section">
+                        <h3>Add New Fixture</h3>
+                        <form id="fixtureForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="fixtureDivision">Division:</label>
+                                    <select id="fixtureDivision" required>
+                                        <option value="div1">Division 1</option>
+                                        <option value="div2">Division 2</option>
+                                        <option value="div3-zone1">Division 3 - Zone 1</option>
+                                        <option value="div3-zone2">Division 3 - Zone 2</option>
+                                        <option value="female">Female League</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="fixtureHomeTeam">Home Team:</label>
+                                    <select id="fixtureHomeTeam" required>
+                                        <option value="">Select Team</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="fixtureAwayTeam">Away Team:</label>
+                                    <select id="fixtureAwayTeam" required>
+                                        <option value="">Select Team</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="fixtureDate">Game Date:</label>
+                                    <input type="date" id="fixtureDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="fixtureTime">Game Time:</label>
+                                    <input type="time" id="fixtureTime" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="venue">Venue:</label>
+                                <input type="text" id="venue" required placeholder="e.g., Antoinette Tubman Stadium">
+                            </div>
+                            <button type="submit" class="btn">Add Fixture</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // === Save All Data to localStorage ===
+        function saveData() {
+            const data = { standingsData, fixturesData, resultsData, teamsData };
+            localStorage.setItem("courtsideLiberia_data_v1", JSON.stringify(data));
+        }
+
+        // === Load Data from localStorage ===
+        function loadData() {
+            const saved = localStorage.getItem("courtsideLiberia_data_v1");
+            if (saved) {
+                const data = JSON.parse(saved);
+                if (data.standingsData) standingsData = data.standingsData;
+                if (data.fixturesData) fixturesData = data.fixturesData;
+                if (data.resultsData) resultsData = data.resultsData;
+                if (data.teamsData) teamsData = data.teamsData;
+            }
+        }
+
+        // === Teams data for each division ===
+        const teamsData = {
+            div1: ['LPRC Oilers', 'Brewerville Crusaders', 'Koboi Town Kings', 'Monrovia Jaguars', 'Paynesville Warriors', 'Capitol Giants', 'Sinkor Ballers', 'New Kru Town Eagles'],
+            div2: ['Thunder Eagles', 'Lions Basketball', 'Monrovia United', 'Coastal Warriors', 'Central Ballers', 'Victory Stars', 'Elite Hoops', 'Rising Phoenix'],
+            'div3-zone1': ['Zone1 Tigers', 'Riverside Panthers', 'Gardnerville Hoops', 'Congo Town Stars', 'Benson Street Ballers', 'Old Road Heroes'],
+            'div3-zone2': ['Zone2 Lions', 'Duport Road Kings', 'Red Light Shooters', 'Somalia Drive Warriors', 'Johnsonville Eagles', 'SKD Boulevard Bulls'],
+            female: ['Lady Eagles', 'Queens Basketball', 'Monrovia Angels', 'Female Warriors', 'Victory Ladies', 'Elite Queens', 'Rising Stars Women', 'Capitol Ladies']
+        };
+
+        // === Sample standings data ===
+        let standingsData = {
+            div1: [
+                { team: 'LPRC Oilers', gp: 8, wins: 7, losses: 1, forfeits: 0, pf: 645, pa: 567, points: 15 },
+                { team: 'Brewerville Crusaders', gp: 8, wins: 6, losses: 2, forfeits: 0, pf: 612, pa: 588, points: 14 },
+                { team: 'Koboi Town Kings', gp: 8, wins: 5, losses: 3, forfeits: 0, pf: 598, pa: 601, points: 13 },
+                { team: 'Monrovia Jaguars', gp: 8, wins: 4, losses: 4, forfeits: 0, pf: 567, pa: 578, points: 12 },
+                { team: 'Paynesville Warriors', gp: 8, wins: 3, losses: 5, forfeits: 0, pf: 543, pa: 598, points: 11 },
+                { team: 'Capitol Giants', gp: 8, wins: 3, losses: 5, forfeits: 0, pf: 521, pa: 612, points: 11 },
+                { team: 'Sinkor Ballers', gp: 8, wins: 2, losses: 6, forfeits: 0, pf: 489, pa: 634, points: 10 },
+                { team: 'New Kru Town Eagles', gp: 7, wins: 2, losses: 4, forfeits: 1, pf: 445, pa: 542, points: 8 }
+            ],
+            div2: [
+                { team: 'Thunder Eagles', gp: 6, wins: 5, losses: 1, forfeits: 0, pf: 456, pa: 398, points: 11 },
+                { team: 'Lions Basketball', gp: 6, wins: 5, losses: 1, forfeits: 0, pf: 445, pa: 401, points: 11 },
+                { team: 'Monrovia United', gp: 6, wins: 4, losses: 2, forfeits: 0, pf: 431, pa: 412, points: 10 },
+                { team: 'Coastal Warriors', gp: 6, wins: 3, losses: 3, forfeits: 0, pf: 418, pa: 425, points: 9 },
+                { team: 'Central Ballers', gp: 6, wins: 2, losses: 4, forfeits: 0, pf: 402, pa: 438, points: 8 },
+                { team: 'Victory Stars', gp: 6, wins: 2, losses: 4, forfeits: 0, pf: 395, pa: 441, points: 8 },
+                { team: 'Elite Hoops', gp: 6, wins: 1, losses: 5, forfeits: 0, pf: 378, pa: 456, points: 7 },
+                { team: 'Rising Phoenix', gp: 5, wins: 1, losses: 4, forfeits: 1, pf: 365, pa: 459, points: 6 }
+            ],
+            'div3-zone1': [
+                { team: 'Zone1 Tigers', gp: 4, wins: 4, losses: 0, forfeits: 0, pf: 312, pa: 278, points: 8 },
+                { team: 'Riverside Panthers', gp: 4, wins: 3, losses: 1, forfeits: 0, pf: 298, pa: 289, points: 7 },
+                { team: 'Gardnerville Hoops', gp: 4, wins: 2, losses: 2, forfeits: 0, pf: 287, pa: 295, points: 6 },
+                { team: 'Congo Town Stars', gp: 4, wins: 1, losses: 3, forfeits: 0, pf: 279, pa: 301, points: 5 },
+                { team: 'Benson Street Ballers', gp: 4, wins: 1, losses: 3, forfeits: 0, pf: 271, pa: 308, points: 5 },
+                { team: 'Old Road Heroes', gp: 4, wins: 1, losses: 3, forfeits: 0, pf: 265, pa: 341, points: 5 }
+            ],
+            'div3-zone2': [
+                { team: 'Zone2 Lions', gp: 4, wins: 3, losses: 1, forfeits: 0, pf: 301, pa: 275, points: 7 },
+                { team: 'Duport Road Kings', gp: 4, wins: 3, losses: 1, forfeits: 0, pf: 295, pa: 283, points: 7 },
+                { team: 'Red Light Shooters', gp: 4, wins: 2, losses: 2, forfeits: 0, pf: 288, pa: 292, points: 6 },
+                { team: 'Somalia Drive Warriors', gp: 4, wins: 2, losses: 2, forfeits: 0, pf: 276, pa: 289, points: 6 },
+                { team: 'Johnsonville Eagles', gp: 4, wins: 1, losses: 3, forfeits: 0, pf: 267, pa: 298, points: 5 },
+                { team: 'SKD Boulevard Bulls', gp: 3, wins: 0, losses: 2, forfeits: 1, pf: 145, pa: 235, points: 2 }
+            ],
+            female: [
+                { team: 'Lady Eagles', gp: 5, wins: 5, losses: 0, forfeits: 0, pf: 342, pa: 287, points: 10 },
+                { team: 'Queens Basketball', gp: 5, wins: 4, losses: 1, forfeits: 0, pf: 335, pa: 298, points: 9 },
+                { team: 'Monrovia Angels', gp: 5, wins: 3, losses: 2, forfeits: 0, pf: 321, pa: 315, points: 8 },
+                { team: 'Female Warriors', gp: 5, wins: 2, losses: 3, forfeits: 0, pf: 298, pa: 324, points: 7 },
+                { team: 'Victory Ladies', gp: 5, wins: 2, losses: 3, forfeits: 0, pf: 289, pa: 331, points: 7 },
+                { team: 'Elite Queens', gp: 5, wins: 1, losses: 4, forfeits: 0, pf: 276, pa: 348, points: 6 },
+                { team: 'Rising Stars Women', gp: 5, wins: 1, losses: 4, forfeits: 0, pf: 268, pa: 356, points: 6 },
+                { team: 'Capitol Ladies', gp: 4, wins: 0, losses: 3, forfeits: 1, pf: 201, pa: 271, points: 3 }
+            ]
+        };
+
+        // === Sample fixtures data ===
+        let fixturesData = {
+            div1: [
+                { home: 'LPRC Oilers', away: 'Capitol Giants', date: '2025-09-05', time: '19:00', venue: 'Antoinette Tubman Stadium' },
+                { home: 'Brewerville Crusaders', away: 'Sinkor Ballers', date: '2025-09-06', time: '18:30', venue: 'Samuel K. Doe Stadium' }
+            ],
+            div2: [
+                { home: 'Thunder Eagles', away: 'Central Ballers', date: '2025-09-05', time: '18:00', venue: 'Antoinette Tubman Stadium' },
+                { home: 'Lions Basketball', away: 'Elite Hoops', date: '2025-09-06', time: '19:00', venue: 'Samuel K. Doe Stadium' }
+            ],
+            'div3-zone1': [
+                { home: 'Zone1 Tigers', away: 'Congo Town Stars', date: '2025-09-07', time: '16:00', venue: 'Gardnerville Court' }
+            ],
+            'div3-zone2': [
+                { home: 'Zone2 Lions', away: 'Red Light Shooters', date: '2025-09-08', time: '17:00', venue: 'Duport Road Court' }
+            ],
+            female: [
+                { home: 'Lady Eagles', away: 'Female Warriors', date: '2025-09-09', time: '15:00', venue: 'Capitol Gym' }
+            ]
+        };
+
+        // === Sample results data ===
+        let resultsData = {
+            div1: [
+                { home: 'LPRC Oilers', away: 'Monrovia Jaguars', homeScore: 85, awayScore: 78, date: '2025-08-28', type: 'normal' },
+                { home: 'Brewerville Crusaders', away: 'Paynesville Warriors', homeScore: 92, awayScore: 76, date: '2025-08-27', type: 'normal' }
+            ],
+            div2: [
+                { home: 'Thunder Eagles', away: 'Victory Stars', homeScore: 78, awayScore: 65, date: '2025-08-28', type: 'normal' },
+                { home: 'Lions Basketball', away: 'Rising Phoenix', homeScore: 82, awayScore: 59, date: '2025-08-27', type: 'normal' },
+                { home: 'Rising Phoenix', away: 'Victory Stars', homeScore: 0, awayScore: 20, date: '2025-08-24', type: 'forfeit', forfeitingTeam: 'home' }
+            ],
+            'div3-zone1': [
+                { home: 'Zone1 Tigers', away: 'Old Road Heroes', homeScore: 67, awayScore: 54, date: '2025-08-26', type: 'normal' }
+            ],
+            'div3-zone2': [
+                { home: 'Duport Road Kings', away: 'Johnsonville Eagles', homeScore: 71, awayScore: 63, date: '2025-08-25', type: 'normal' }
+            ],
+            female: [
+                { home: 'Lady Eagles', away: 'Elite Queens', homeScore: 74, awayScore: 58, date: '2025-08-29', type: 'normal' }
+            ]
+        };
+
+        // === Current division and zone ===
+        let currentDivision = 'div1';
+        let currentZone = 'zone1';
+
+        // === Load saved data on startup ===
+        loadData();
+
+        // === Add a New Team ===
+        function addTeam() {
+            const division = document.getElementById('teamDivision').value;
+            const teamName = document.getElementById('newTeamName').value.trim();
+
+            if (!teamName) {
+                alert('Please enter a team name.');
+                return;
+            }
+
+            if (!teamsData[division]) {
+                teamsData[division] = [];
+            }
+
+            if (teamsData[division].includes(teamName)) {
+                alert(`${teamName} is already in this division!`);
+                return;
+            }
+
+            teamsData[division].push(teamName);
+            document.getElementById('newTeamName').value = ''; // Clear input
+
+            // Add to standings if not already there
+            if (!standingsData[division]) standingsData[division] = [];
+            if (!standingsData[division].find(t => t.team === teamName)) {
+                standingsData[division].push({
+                    team: teamName,
+                    gp: 0, wins: 0, losses: 0, forfeits: 0, pf: 0, pa: 0, points: 0
+                });
+            }
+
+            saveData(); // Save to localStorage
+            populateTeamSelects(division); // Update dropdowns
+            refreshTeamsList(); // Show updated list
+            alert(`${teamName} added successfully!`);
+        }
+
+        // === Remove a Team ===
+        function removeTeam(division, teamName) {
+            if (confirm(`Remove ${teamName} from ${getDivisionName(division)}?`)) {
+                teamsData[division] = teamsData[division].filter(t => t !== teamName);
+                standingsData[division] = standingsData[division].filter(t => t.team !== teamName);
+
+                saveData();
+                populateTeamSelects(currentDivision);
+                refreshTeamsList();
+                alert(`${teamName} removed.`);
+            }
+        }
+
+        // === Refresh the List of Teams ===
+        function refreshTeamsList() {
+            const container = document.getElementById('teamsList');
+            const division = document.getElementById('teamDivision').value;
+            const teams = teamsData[division] || [];
+            const divisionName = getDivisionName(division);
+
+            container.innerHTML = `
+                <h4>Teams in ${divisionName} (${teams.length})</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px;">
+                    ${teams.map(team => `
+                        <div style="background: #f1f3f4; padding: 8px 12px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem;">
+                            <span>${team}</span>
+                            <button onclick="removeTeam('${division}', '${team}')" style="background: #dc3545; color: white; border: none; padding: 2px 8px; border-radius: 4px; cursor: pointer; font-size: 0.8rem;">✕</button>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // === Helper: Get Division Name ===
+        function getDivisionName(key) {
+            const names = {
+                'div1': 'Division 1',
+                'div2': 'Division 2',
+                'div3-zone1': 'Division 3 - Zone 1',
+                'div3-zone2': 'Division 3 - Zone 2',
+                'female': 'Female League'
+            };
+            return names[key] || key;
+        }
+
+        // === Update Division Tabs ===
+        function selectDivision(division) {
+            currentDivision = division;
+            document.querySelectorAll('.division-tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            const zoneSelector = document.getElementById('div3-zones');
+            if (division === 'div3') {
+                zoneSelector.classList.add('active');
+                currentDivision = 'div3-zone1';
+            } else {
+                zoneSelector.classList.remove('active');
+            }
+            updateDivisionBadges();
+            refreshCurrentSection();
+            updateAdminDropdowns();
+        }
+
+        function selectZone(zone) {
+            currentZone = zone;
+            currentDivision = `div3-${zone}`;
+            document.querySelectorAll('.zone-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            updateDivisionBadges();
+            refreshCurrentSection();
+            updateAdminDropdowns();
+        }
+
+        function updateDivisionBadges() {
+            const divisionNames = {
+                'div1': 'Division 1',
+                'div2': 'Division 2',
+                'div3-zone1': 'Division 3 - Zone 1',
+                'div3-zone2': 'Division 3 - Zone 2',
+                'female': 'Female League'
+            };
+            const divisionName = divisionNames[currentDivision];
+            document.getElementById('currentDivisionBadge').textContent = divisionName;
+            document.getElementById('currentDivisionBadgeFixtures').textContent = divisionName;
+            document.getElementById('currentDivisionBadgeResults').textContent = divisionName;
+            document.getElementById('currentDivisionBadgeAdmin').textContent = divisionName;
+        }
+
+        function showSection(sectionName) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(sectionName).classList.add('active');
+            event.target.classList.add('active');
+            refreshCurrentSection();
+        }
+
+        function refreshCurrentSection() {
+            const activeSection = document.querySelector('.section.active');
+            if (!activeSection) return;
+            const sectionId = activeSection.id;
+            if (sectionId === 'standings') updateStandings();
+            else if (sectionId === 'fixtures') updateFixtures();
+            else if (sectionId === 'results') updateResults();
+            else if (sectionId === 'admin') {
+                updateAdminDropdowns();
+                refreshTeamsList();
+            }
+        }
+
+        function updateStandings() {
+            const standings = standingsData[currentDivision] || [];
+            standings.sort((a, b) => {
+                if (b.points !== a.points) return b.points - a.points;
+                return (b.pf - b.pa) - (a.pf - a.pa);
+            });
+            updateStats(standings);
+            const tbody = document.getElementById('standingsBody');
+            tbody.innerHTML = '';
+            if (standings.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="10" class="no-data">No standings data available for this division.</td></tr>';
+                return;
+            }
+            standings.forEach((team, index) => {
+                const diff = team.pf - team.pa;
+                const diffClass = diff > 0 ? 'win' : diff < 0 ? 'loss' : '';
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="position">${index + 1}</td>
+                    <td class="team-name">${team.team}</td>
+                    <td>${team.gp}</td>
+                    <td class="win">${team.wins}</td>
+                    <td class="loss">${team.losses}</td>
+                    <td class="loss">${team.forfeits || 0}</td>
+                    <td>${team.pf}</td>
+                    <td>${team.pa}</td>
+                    <td class="${diffClass}">${diff > 0 ? '+' : ''}${diff}</td>
+                    <td class="points">${team.points}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function updateStats(standings) {
+            const totalTeams = standings.length;
+            const totalGamesPlayed = standings.reduce((sum, team) => sum + team.gp, 0);
+            const totalPoints = standings.reduce((sum, team) => sum + team.pf, 0);
+            const totalForfeits = standings.reduce((sum, team) => sum + (team.forfeits || 0), 0);
+            const statsGrid = document.getElementById('statsGrid');
+            statsGrid.innerHTML = `
+                <div class="stat-card">
+                    <span class="stat-number">${totalTeams}</span>
+                    <div class="stat-label">Teams</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">${totalGamesPlayed}</span>
+                    <div class="stat-label">Games Played</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">${totalPoints.toLocaleString()}</span>
+                    <div class="stat-label">Total Points Scored</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">${totalForfeits}</span>
+                    <div class="stat-label">Total Forfeits</div>
+                </div>
+            `;
+        }
+
+        function updateFixtures() {
+            const fixtures = fixturesData[currentDivision] || [];
+            const fixturesList = document.getElementById('fixturesList');
+            fixturesList.innerHTML = '';
+            if (fixtures.length === 0) {
+                fixturesList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📅</div>
+                        <h3>No Upcoming Fixtures</h3>
+                        <p>No fixtures scheduled for this division yet.</p>
+                    </div>
+                `;
+                return;
+            }
+            fixtures.sort((a, b) => new Date(a.date) - new Date(b.date));
+            fixtures.forEach(fixture => {
+                const fixtureCard = document.createElement('div');
+                fixtureCard.className = 'fixture-card';
+                const gameDate = new Date(fixture.date);
+                const formattedDate = gameDate.toLocaleDateString('en-US', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                const divisionNames = {
+                    'div1': 'Division 1',
+                    'div2': 'Division 2',
+                    'div3-zone1': 'Division 3 - Zone 1',
+                    'div3-zone2': 'Division 3 - Zone 2',
+                    'female': 'Female League'
+                };
+                fixtureCard.innerHTML = `
+                    <div class="match-header">
+                        <div class="division-badge">${divisionNames[currentDivision]}</div>
+                    </div>
+                    <div class="match-info">
+                        <div class="teams">
+                            ${fixture.home} <span class="vs">vs</span> ${fixture.away}
+                        </div>
+                    </div>
+                    <div class="match-details">
+                        📅 ${formattedDate} at ${fixture.time}<br>
+                        📍 ${fixture.venue}
+                    </div>
+                `;
+                fixturesList.appendChild(fixtureCard);
+            });
+        }
+
+        function updateResults() {
+            const results = resultsData[currentDivision] || [];
+            const resultsList = document.getElementById('resultsList');
+            resultsList.innerHTML = '';
+            if (results.length === 0) {
+                resultsList.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📊</div>
+                        <h3>No Recent Results</h3>
+                        <p>No results available for this division yet.</p>
+                    </div>
+                `;
+                return;
+            }
+            results.sort((a, b) => new Date(b.date) - new Date(a.date));
+            results.forEach(result => {
+                const resultCard = document.createElement('div');
+                resultCard.className = 'result-card';
+                const gameDate = new Date(result.date);
+                const formattedDate = gameDate.toLocaleDateString('en-US', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+                let winner, scoreDisplay, extraInfo = '';
+                if (result.type === 'forfeit') {
+                    const forfeitingTeam = result.forfeitingTeam === 'home' ? result.home : result.away;
+                    winner = result.forfeitingTeam === 'home' ? result.away : result.home;
+                    scoreDisplay = 'FORFEIT';
+                    extraInfo = `<br>🚫 ${forfeitingTeam} forfeited`;
+                } else {
+                    winner = result.homeScore > result.awayScore ? result.home : result.away;
+                    scoreDisplay = `${result.homeScore} - ${result.awayScore}`;
+                }
+                const divisionNames = {
+                    'div1': 'Division 1',
+                    'div2': 'Division 2',
+                    'div3-zone1': 'Division 3 - Zone 1',
+                    'div3-zone2': 'Division 3 - Zone 2',
+                    'female': 'Female League'
+                };
+                resultCard.innerHTML = `
+                    <div class="match-header">
+                        <div class="division-badge">${divisionNames[currentDivision]}</div>
+                    </div>
+                    <div class="match-info">
+                        <div class="teams">
+                            ${result.home} <span class="vs">vs</span> ${result.away}
+                        </div>
+                    </div>
+                    <div class="score">
+                        ${scoreDisplay}
+                    </div>
+                    <div class="match-details">
+                        📅 ${formattedDate}<br>
+                        🏆 Winner: <strong>${winner}</strong>${extraInfo}
+                    </div>
+                `;
+                resultsList.appendChild(resultCard);
+            });
+        }
+
+        function updateAdminDropdowns() {
+            document.getElementById('resultDivision').value = currentDivision;
+            document.getElementById('fixtureDivision').value = currentDivision;
+            populateTeamSelects(currentDivision);
+        }
+
+        function populateTeamSelects(division) {
+            const teams = teamsData[division] || [];
+            const selects = ['homeTeam', 'awayTeam', 'fixtureHomeTeam', 'fixtureAwayTeam'];
+            selects.forEach(selectId => {
+                const select = document.getElementById(selectId);
+                select.innerHTML = '<option value="">Select Team</option>';
+                teams.forEach(team => {
+                    const option = document.createElement('option');
+                    option.value = team;
+                    option.textContent = team;
+                    select.appendChild(option);
+                });
+            });
+        }
+
+        document.getElementById('gameType').addEventListener('change', function() {
+            const scoreInputs = document.getElementById('scoreInputs');
+            const forfeitInputs = document.getElementById('forfeitInputs');
+            if (this.value === 'forfeit') {
+                scoreInputs.style.display = 'none';
+                forfeitInputs.style.display = 'block';
+                document.getElementById('homeScore').required = false;
+                document.getElementById('awayScore').required = false;
+                document.getElementById('forfeitingTeam').required = true;
+            } else {
+                scoreInputs.style.display = 'block';
+                forfeitInputs.style.display = 'none';
+                document.getElementById('homeScore').required = true;
+                document.getElementById('awayScore').required = true;
+                document.getElementById('forfeitingTeam').required = false;
+            }
+        });
+
+        document.getElementById('resultForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const division = document.getElementById('resultDivision').value;
+            const homeTeam = document.getElementById('homeTeam').value;
+            const awayTeam = document.getElementById('awayTeam').value;
+            const gameDate = document.getElementById('gameDate').value;
+            const gameType = document.getElementById('gameType').value;
+
+            if (homeTeam === awayTeam) {
+                alert('Home and away teams cannot be the same!');
+                return;
+            }
+
+            let homeScore, awayScore, forfeitingTeam = null;
+            if (gameType === 'forfeit') {
+                forfeitingTeam = document.getElementById('forfeitingTeam').value;
+                if (!forfeitingTeam) {
+                    alert('Please select which team forfeited!');
+                    return;
+                }
+                if (forfeitingTeam === 'home') {
+                    homeScore = 0;
+                    awayScore = 20;
+                } else {
+                    homeScore = 20;
+                    awayScore = 0;
+                }
+            } else {
+                homeScore = parseInt(document.getElementById('homeScore').value);
+                awayScore = parseInt(document.getElementById('awayScore').value);
+            }
+
+            if (!resultsData[division]) resultsData[division] = [];
+            const newResult = {
+                home: homeTeam,
+                away: awayTeam,
+                homeScore: homeScore,
+                awayScore: awayScore,
+                date: gameDate,
+                type: gameType
+            };
+            if (gameType === 'forfeit') newResult.forfeitingTeam = forfeitingTeam;
+            resultsData[division].unshift(newResult);
+
+            updateStandingsData(division, homeTeam, awayTeam, homeScore, awayScore, gameType, forfeitingTeam);
+            saveData();
+            this.reset();
+            document.getElementById('scoreInputs').style.display = 'block';
+            document.getElementById('forfeitInputs').style.display = 'none';
+            document.getElementById('resultDivision').value = currentDivision;
+            populateTeamSelects(currentDivision);
+            alert('Result added successfully!');
+            if (document.getElementById('standings').classList.contains('active')) {
+                updateStandings();
+            }
+        });
+
+        document.getElementById('fixtureForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const division = document.getElementById('fixtureDivision').value;
+            const homeTeam = document.getElementById('fixtureHomeTeam').value;
+            const awayTeam = document.getElementById('fixtureAwayTeam').value;
+            const fixtureDate = document.getElementById('fixtureDate').value;
+            const fixtureTime = document.getElementById('fixtureTime').value;
+            const venue = document.getElementById('venue').value;
+
+            if (homeTeam === awayTeam) {
+                alert('Home and away teams cannot be the same!');
+                return;
+            }
+
+            if (!fixturesData[division]) fixturesData[division] = [];
+            fixturesData[division].push({
+                home: homeTeam,
+                away: awayTeam,
+                date: fixtureDate,
+                time: fixtureTime,
+                venue: venue
+            });
+
+            saveData();
+            this.reset();
+            document.getElementById('fixtureDivision').value = currentDivision;
+            populateTeamSelects(currentDivision);
+            alert('Fixture added successfully!');
+            updateFixtures();
+        });
+
+        function updateStandingsData(division, homeTeam, awayTeam, homeScore, awayScore, gameType = 'normal', forfeitingTeam = null) {
+            if (!standingsData[division]) standingsData[division] = [];
+            let standings = standingsData[division];
+            let homeTeamData = standings.find(team => team.team === homeTeam);
+            let awayTeamData = standings.find(team => team.team === awayTeam);
+
+            if (!homeTeamData) {
+                homeTeamData = { team: homeTeam, gp: 0, wins: 0, losses: 0, forfeits: 0, pf: 0, pa: 0, points: 0 };
+                standings.push(homeTeamData);
+            }
+            if (!awayTeamData) {
+                awayTeamData = { team: awayTeam, gp: 0, wins: 0, losses: 0, forfeits: 0, pf: 0, pa: 0, points: 0 };
+                standings.push(awayTeamData);
+            }
+
+            homeTeamData.gp++;
+            awayTeamData.gp++;
+
+            if (gameType === 'forfeit') {
+                if (forfeitingTeam === 'home') {
+                    homeTeamData.forfeits++;
+                    awayTeamData.wins++;
+                    awayTeamData.points += 2;
+                } else {
+                    awayTeamData.forfeits++;
+                    homeTeamData.wins++;
+                    homeTeamData.points += 2;
+                }
+            } else {
+                homeTeamData.pf += homeScore;
+                homeTeamData.pa += awayScore;
+                awayTeamData.pf += awayScore;
+                awayTeamData.pa += homeScore;
+                if (homeScore > awayScore) {
+                    homeTeamData.wins++;
+                    homeTeamData.points += 2;
+                    awayTeamData.losses++;
+                    awayTeamData.points += 1;
+                } else {
+                    homeTeamData.losses++;
+                    homeTeamData.points += 1;
+                    awayTeamData.wins++;
+                    awayTeamData.points += 2;
+                }
+            }
+            saveData();
+        }
+
+        // === Initialize on Load ===
+        document.addEventListener('DOMContentLoaded', function() {
+            updateDivisionBadges();
+            updateStandings();
+            populateTeamSelects(currentDivision);
+            refreshTeamsList();
+        });
+    </script>
+</body>
+</html>
